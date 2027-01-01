@@ -289,9 +289,16 @@ const PORTFOLIO_DATA = {
     email: "muhfarnaz@gmail.com",
     location: "Majalengka, West Java · Indonesia",
     availability: "Open to discussions & career opportunities",
-    formSuccessTitle: "Message prepared",
+    formSuccessTitle: "Message sent",
     formSuccessText:
-      "Thanks for reaching out. Your message is ready to send from your mail app.",
+      "Thank you — your message has been delivered. I'll get back to you soon.",
+  },
+
+  /* === SUPABASE CONFIG (Contact Form) === */
+  supabase: {
+    url: "https://tytgxbaarwhwcantwqwd.supabase.co",
+    publishableKey: "sb_publishable_8PIv03szl2FIjKQPXkp8sw_MbDAysPd",
+    table: "messages",
   },
 
   /* === FOOTER === */

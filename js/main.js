@@ -818,35 +818,113 @@
     const form = document.getElementById("contactForm");
     const errorEl = document.getElementById("formError");
     const successEl = document.getElementById("formSuccess");
-    const mailtoFallback = document.getElementById("mailtoFallbackLink");
+    const submitBtn = document.getElementById("formSubmitBtn");
+    const submitLabel = submitBtn?.querySelector(".link-text");
     const resetBtn = document.getElementById("resetFormBtn");
+    const honeypotInput = document.getElementById("senderWebsite");
 
-    form?.addEventListener("submit", (e) => {
+    const COOLDOWN_MS = 30000;
+    const DEFAULT_BTN_TEXT = submitLabel ? submitLabel.textContent : "SEND MESSAGE";
+    let lastSentAt = 0;
+    let isSubmitting = false;
+
+    const setSubmitting = (submitting) => {
+      isSubmitting = submitting;
+      if (submitBtn) submitBtn.disabled = submitting;
+      if (submitLabel) {
+        submitLabel.textContent = submitting ? "SENDING..." : DEFAULT_BTN_TEXT;
+      }
+    };
+
+    const showSuccess = () => {
+      errorEl.textContent = "";
+      form.hidden = true;
+      successEl.hidden = false;
+    };
+
+    form?.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (isSubmitting) return;
+
+      // Honeypot check: bots fill hidden fields — pretend success without sending
+      if (honeypotInput && honeypotInput.value.trim() !== "") {
+        showSuccess();
+        return;
+      }
+
+      // Simple in-memory anti-spam cooldown (30 seconds after a successful send)
+      const now = Date.now();
+      if (lastSentAt > 0 && now - lastSentAt < COOLDOWN_MS) {
+        const remaining = Math.ceil((COOLDOWN_MS - (now - lastSentAt)) / 1000);
+        errorEl.textContent = `Please wait ${remaining} seconds before sending another message.`;
+        return;
+      }
+
       const name = document.getElementById("senderName").value.trim();
       const email = document.getElementById("senderEmail").value.trim();
       const message = document.getElementById("senderMessage").value.trim();
 
-      if (!name || !email || !message) {
-        errorEl.textContent = "Please fill out your name, email, and message.";
+      if (!name || !message) {
+        errorEl.textContent = "Please fill out your name and message.";
         return;
       }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         errorEl.textContent = "Please enter a valid email address.";
+        return;
+      }
+      if (name.length > 100 || email.length > 254 || message.length > 5000) {
+        errorEl.textContent =
+          "One of the fields exceeds the maximum length (name: 100, email: 254, message: 5000).";
+        return;
+      }
+
+      const sb = data.supabase;
+      if (!sb || !sb.url || !sb.publishableKey || !sb.table) {
+        console.error("Supabase configuration is missing in PORTFOLIO_DATA.supabase.");
+        errorEl.textContent = "Something went wrong. Please try again or email me directly.";
         return;
       }
 
       errorEl.textContent = "";
-      const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
-      const body = encodeURIComponent(`Hi ${data.brand.fullName},\n\n${message}\n\n— ${name}\n${email}`);
-      if (mailtoFallback) mailtoFallback.href = `mailto:${data.contact.email}?subject=${subject}&body=${body}`;
+      setSubmitting(true);
 
-      form.hidden = true;
-      successEl.hidden = false;
+      const payload = { name, message };
+      if (email) {
+        payload.email = email;
+      }
+
+      try {
+        const endpoint = `${sb.url.replace(/\/+$/, "")}/rest/v1/${encodeURIComponent(sb.table)}`;
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            apikey: sb.publishableKey,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        if (response.status === 201 || response.status === 204) {
+          lastSentAt = Date.now();
+          showSuccess();
+        } else {
+          const errText = await response.text().catch(() => "");
+          console.error("Supabase contact form error:", response.status, errText);
+          errorEl.textContent = "Something went wrong. Please try again or email me directly.";
+        }
+      } catch (err) {
+        console.error("Supabase contact form network error:", err);
+        errorEl.textContent = "Something went wrong. Please try again or email me directly.";
+      } finally {
+        setSubmitting(false);
+      }
     });
 
     resetBtn?.addEventListener("click", () => {
       form.reset();
+      errorEl.textContent = "";
+      setSubmitting(false);
       form.hidden = false;
       successEl.hidden = true;
     });

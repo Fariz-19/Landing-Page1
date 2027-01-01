@@ -550,18 +550,19 @@
                   id="senderName"
                   name="name"
                   placeholder="Your name"
+                  maxlength="100"
                   required
                 />
               </div>
 
               <div class="form-field">
-                <label for="senderEmail">EMAIL</label>
+                <label for="senderEmail">EMAIL (OPTIONAL)</label>
                 <input
                   type="email"
                   id="senderEmail"
                   name="email"
                   placeholder="you@example.com"
-                  required
+                  maxlength="254"
                 />
               </div>
 
@@ -572,28 +573,37 @@
                   name="message"
                   rows="4"
                   placeholder="Tell me about your idea, project, or question..."
+                  maxlength="5000"
                   required
                 ></textarea>
               </div>
 
+              <!-- Honeypot field (hidden from real users to catch bots) -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="senderWebsite">Website</label>
+                <input
+                  type="text"
+                  id="senderWebsite"
+                  name="website"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </div>
+
               <p class="form-error" id="formError" role="alert"></p>
 
-              <button type="submit" class="editorial-link form-submit">
+              <button type="submit" class="editorial-link form-submit" id="formSubmitBtn">
                 <span class="link-text">SEND MESSAGE</span>
                 <span class="link-arrow" aria-hidden="true">&#8594;</span>
               </button>
             </form>
 
             <div class="form-success" id="formSuccess" hidden>
-              <p class="success-title" id="successTitle">Message prepared</p>
+              <p class="success-title" id="successTitle">Message sent</p>
               <p class="success-text" id="successText">
-                Thanks for reaching out. Your note is ready — I typically respond within 24 hours.
+                Thank you — your message has been delivered. I'll get back to you soon.
               </p>
               <div class="success-actions">
-                <a href="#" class="editorial-link" id="mailtoFallbackLink">
-                  <span class="link-text">OPEN IN MAIL APP</span>
-                  <span class="link-arrow" aria-hidden="true">&#8594;</span>
-                </a>
                 <button type="button" class="text-btn" id="resetFormBtn">Send another</button>
               </div>
             </div>
