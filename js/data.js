@@ -11,12 +11,12 @@ const PORTFOLIO_DATA = {
   brand: {
     monogram: "F.",
     name: "Fariz.",
-    fullName: "Fariz",
+    fullName: "Muhammad Fariz Nazarudin",
     greeting: "HI, I'M",
-    tagline: "AI BUILDER, WEB DEVELOPER & PROBLEM SOLVER.",
+    tagline: "INVENTORY CONTROL, DATA ANALYSIS & PROCESS IMPROVEMENT.",
     intro:
-      "I build digital experiences and intelligent systems that solve real problems and create impact.",
-    heroAside: "Building ideas into intelligent, meaningful products.",
+      "I bridge manufacturing operations, data, and technology to improve business processes.",
+    heroAside: "Turning inventory data into clearer operational decisions.",
     ctaText: "EXPLORE MY WORK",
     ctaHref: "#work",
     connectText: "LET'S CONNECT",
@@ -39,19 +39,19 @@ const PORTFOLIO_DATA = {
     {
       name: "GitHub",
       icon: "github",
-      url: "https://github.com/fariz",
+      url: "https://github.com/fariz-19",
       ariaLabel: "Visit Fariz on GitHub",
     },
     {
       name: "LinkedIn",
       icon: "linkedin",
-      url: "https://linkedin.com/in/fariz",
+      url: "https://www.linkedin.com/in/muhammad-fariz-nazarudin-599256309",
       ariaLabel: "Connect with Fariz on LinkedIn",
     },
     {
       name: "Email",
       icon: "email",
-      url: "mailto:hello@fariz.dev",
+      url: "mailto:muhfarnaz@gmail.com",
       ariaLabel: "Send an email to Fariz",
     },
   ],
@@ -59,126 +59,109 @@ const PORTFOLIO_DATA = {
   /* === SELECTED WORK / PROJECTS SECTION (02.) ===
      Add or remove objects here to update the horizontal project slider.
      To use your own screenshot:
-       1. Place the image inside /assets/images/ (example: fai-preview.jpg)
-       2. Set image: "./assets/images/fai-preview.jpg"
+       1. Place the image inside /assets/images/ (example: inventory-model.jpg)
+       2. Set image: "./assets/images/inventory-model.jpg"
      When image is empty (""), a built-in dark artwork matching visualType displays.
-     Supported visualType values: "eclipse", "dashboard", "chat", "nodes", "pulse", "studio" */
+     Supported visualType values: "eclipse", "dashboard", "chat", "nodes", "pulse", "studio"
+     NOTE: Work projects use company data — show methods only, never real
+     material names, transaction data, internal formulas, or savings claims. */
   workSection: {
     number: "02.",
     titleLines: ["SELECTED", "WORK"],
     description:
-      "A collection of projects that reflect my passion for building, exploring, and solving.",
+      "Real problems from the shop floor and inventory system, approached with data, statistics, and structured problem solving.",
     viewAllText: "VIEW ALL PROJECTS",
   },
 
   projects: [
     {
       number: "01",
-      title: "FAI",
-      category: "AI PLATFORM",
+      title: "INVENTORY PLANNING MODEL",
+      category: "SAFETY STOCK & ROP",
       description:
-        "An AI platform that learns from collective human intelligence.",
-      image: "", // e.g. "./assets/images/project-fai.jpg"
-      visualType: "eclipse",
+        "Alternative Safety Stock and Reorder Point models built from historical SAP data.",
+      image: "",
+      visualType: "dashboard",
       year: "2026",
-      role: "Product Design & Full-Stack Build",
-      stack: ["Python", "Next.js", "OpenAI API", "PostgreSQL"],
+      role: "Inventory Analysis & Mathematical Modeling",
+      stack: ["Excel (Advanced)", "Power Query", "Statistics", "SAP ERP"],
       overview:
-        "FAI explores how distributed human insight can refine AI responses in real time. I designed the interaction flow, retrieval pipeline, and calm dark-mode reading interface to keep reasoning transparent.",
+        "Developed and compared several Safety Stock and ROP approaches based on demand variability, lead-time uncertainty, service level, and operational risk assumptions, using historical SAP transaction data.",
       outcome:
-        "Reduced repetitive prompt refinement and improved team answer relevance during prototype testing.",
-      link: "https://github.com/fariz/fai-platform",
-      repo: "https://github.com/fariz/fai-platform",
+        "In development — prepared as material for management discussion. Not yet implemented or validated through backtesting.",
+      link: "",
+      repo: "",
     },
     {
       number: "02",
-      title: "FINANCE TRACKER",
-      category: "DASHBOARD",
+      title: "MATERIAL TRACEABILITY",
+      category: "A3 IMPROVEMENT",
       description:
-        "Smart finance dashboard for better decisions and financial clarity.",
-      image: "", // e.g. "./assets/images/project-finance.jpg"
-      visualType: "dashboard",
+        "Digital recording and reconciliation of material movement from Warehouse to Production.",
+      image: "",
+      visualType: "nodes",
       year: "2026",
-      role: "UI/UX Design & Frontend Engineering",
-      stack: ["React", "Chart Logic", "Tailwind CSS", "LocalStorage"],
+      role: "A3 Project Leader (cross-functional team)",
+      stack: ["A3 Problem Solving", "5 Whys", "Digital Recording", "Data Reconciliation"],
       overview:
-        "A minimalist personal finance workspace focused on cash-flow clarity instead of spreadsheet clutter. It visualizes monthly savings rate, recurring bills, and spending categories in a distraction-free dark surface.",
+        "Used an A3 report and 5 Whys analysis to find why material transfers between Warehouse and Production were hard to verify, then developed a digital recording approach to support cross-checking against SAP transactions.",
       outcome:
-        "Helped early testers track monthly goals in under two minutes per week with instant visual summaries.",
-      link: "https://github.com/fariz/finance-tracker",
-      repo: "https://github.com/fariz/finance-tracker",
+        "Supported traceability and the investigation of stock discrepancies; weekly verification continued during the observation period.",
+      link: "",
+      repo: "",
     },
     {
       number: "03",
-      title: "ENGLISH AI TUTOR",
-      category: "WEB APP",
+      title: "BOM CONSUMPTION REVIEW",
+      category: "STATISTICAL ANALYSIS",
       description:
-        "AI assistant for learning English effectively and interactively.",
-      image: "", // e.g. "./assets/images/project-tutor.jpg"
-      visualType: "chat",
-      year: "2025",
-      role: "AI Integration & Web Development",
-      stack: ["Python", "FastAPI", "React", "Speech API"],
+        "Evaluating material consumption standards using Cycle Count data and IQR analysis.",
+      image: "",
+      visualType: "pulse",
+      year: "2026",
+      role: "Data Analysis & Improvement Proposal",
+      stack: ["Cycle Count Data", "Quartile & IQR", "Excel", "SAP BOM"],
       overview:
-        "An interactive speaking and writing companion tailored for daily English practice. Learners pick real-world scenarios, receive gentle grammar feedback, and review vocabulary directly after each conversation.",
+        "Recurring gains in Cycle Count suggested that some BOM consumption standards were higher than actual usage. I analyzed weekly observations with quartiles and IQR as a basis for proposing parameter adjustments.",
       outcome:
-        "Built structured practice tracks covering interviews, daily conversations, and academic writing.",
-      link: "https://github.com/fariz/english-ai-tutor",
-      repo: "https://github.com/fariz/english-ai-tutor",
+        "One review was followed up with Product Costing and Master Data through to a BOM update.",
+      link: "",
+      repo: "",
     },
     {
       number: "04",
-      title: "NEURAL NOTES",
-      category: "KNOWLEDGE TOOL",
+      title: "LIQUID MATERIAL MEASUREMENT",
+      category: "APPLIED MATHEMATICS",
       description:
-        "Semantic note workspace that connects scattered ideas into insights.",
-      image: "", // e.g. "./assets/images/project-notes.jpg"
-      visualType: "nodes",
-      year: "2025",
-      role: "Concept, Design & Engineering",
-      stack: ["JavaScript", "Python", "Embeddings", "IndexedDB"],
+        "Estimating remaining liquid material in containers with solid geometry and density.",
+      image: "",
+      visualType: "eclipse",
+      year: "2026",
+      role: "Method Development",
+      stack: ["Solid Geometry", "Liquid Density", "Volume-to-Weight", "Excel"],
       overview:
-        "Designed for students and builders who take hundreds of quick notes. Neural Notes clusters related ideas automatically and surfaces forgotten connections whenever you draft a new project brief.",
+        "Evaluated earlier measurement formulas and developed a mathematical approach to estimate the volume and weight of material left in containers of varying dimensions.",
       outcome:
-        "Made literature reviews and hackathon brainstorming dramatically faster without manual folder tagging.",
-      link: "https://github.com/fariz/neural-notes",
-      repo: "https://github.com/fariz/neural-notes",
+        "Method developed; field validation has not been claimed yet.",
+      link: "",
+      repo: "",
     },
     {
       number: "05",
-      title: "PULSE ANALYTICS",
-      category: "WEB PLATFORM",
+      title: "PERSONAL PORTFOLIO",
+      category: "WEB DEVELOPMENT",
       description:
-        "Lightweight product analytics built for clarity, speed, and privacy.",
-      image: "", // e.g. "./assets/images/project-pulse.jpg"
-      visualType: "pulse",
-      year: "2025",
-      role: "System Architecture & UI Design",
-      stack: ["Next.js", "SQLite", "REST API", "CSS Variables"],
-      overview:
-        "A clean alternative to bloated analytics suites for indie builders. Focuses on page performance, top referrers, and core conversion events with zero invasive cookies.",
-      outcome:
-        "Sub-second dashboard loads and a single drop-in script under 2 KB.",
-      link: "https://github.com/fariz/pulse-analytics",
-      repo: "https://github.com/fariz/pulse-analytics",
-    },
-    {
-      number: "06",
-      title: "PROMPT STUDIO",
-      category: "DEVELOPER TOOL",
-      description:
-        "Structured playground for drafting, comparing, and versioning prompts.",
-      image: "", // e.g. "./assets/images/project-studio.jpg"
+        "This website — a lightweight portfolio built with plain HTML, CSS, and JavaScript.",
+      image: "",
       visualType: "studio",
-      year: "2024",
-      role: "Tooling & Interface Craft",
-      stack: ["HTML/CSS", "JavaScript", "JSON Schema", "Git"],
+      year: "2027",
+      role: "Design & Build (Editing AI Output)",
+      stack: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
       overview:
-        "Created to bring engineering discipline to prompt iteration. Test variables side by side, compare outputs cleanly, and export reusable prompt templates for production apps.",
-      outcome:
-        "Turned ad-hoc experimentation into reproducible workflows shared across study projects.",
-      link: "https://github.com/fariz/prompt-studio",
-      repo: "https://github.com/fariz/prompt-studio",
+        "A dark editorial portfolio with data-driven content, so every text, project, and skill can be edited from a single data file.",
+      outcome: "Published on GitHub Pages.",
+      link: "https://fariz-19.github.io/Landing-Page1",
+      repo: "https://github.com/fariz-19/Landing-Page1",
     },
   ],
 
@@ -186,24 +169,22 @@ const PORTFOLIO_DATA = {
   about: {
     number: "03.",
     titleLines: ["ABOUT", "ME"],
-    text: "I'm a student, an AI enthusiast, and a builder. I believe in learning deeply, building consistently, and creating things that matter.",
+    text: "I focus on solving real-world operational problems through data, analytical thinking, and technology. My work in Inventory Control and studies in Informatics Engineering allow me to connect manufacturing processes with data-driven approaches.",
     signatureText: "Fariz.",
     photo: "./assets/images/profile.png",
-    photoAlt: "Portrait of Fariz",
+    photoAlt: "Portrait of Muhammad Fariz Nazarudin",
     quote: "Curiosity is my strongest superpower.",
     quoteAuthor: "FARIZ",
-    badgeText: "LEARNING  ·  BUILDING  ·  GROWING  ·  ",
+    badgeText: "LEARNING · ANALYZING · IMPROVING · ",
   },
 
   /* === SKILLS & TOOLS SECTION (04.) ===
-     Orbit skills sit around the glowing "F." emblem.
-     Position values (x, y in percentages) place each skill around the elliptical rings.
      Supported icon keys: "brain", "python", "code", "design", "terminal", "react", "nextjs", "tailwind", "figma", "git" */
   skillsSection: {
     number: "04.",
     titleLines: ["SKILLS &", "TOOLS"],
     description:
-      "The technologies and tools I use to bring ideas to life and build impactful solutions.",
+      "The skills and tools I use to keep inventory accurate, analyze data, and improve processes.",
     ctaText: "EXPLORE JOURNEY",
     ctaHref: "#journey",
     centerMonogram: "F.",
@@ -211,50 +192,52 @@ const PORTFOLIO_DATA = {
 
   skills: [
     {
-      name: "AI / ML",
+      name: "Inventory Control",
       icon: "brain",
-      note: "Applied LLMs, prompt engineering, and intelligent workflows.",
+      note: "Stock Take, Cycle Count, reconciliation, Safety Stock & ROP.",
       ring: 3,
-      angle: -90, // Top center
+      angle: -90,
+    },
+    {
+      name: "SAP ERP / EWM",
+      icon: "terminal",
+      note: "Material movement, BOM & yield checks, production variance.",
+      ring: 2,
+      angle: -6,
+    },
+    {
+      name: "Data Analysis",
+      icon: "python",
+      note: "Statistical analysis, quartile & IQR, demand and lead-time analysis.",
+      ring: 3,
+      angle: 46,
+    },
+    {
+      name: "Process Improvement",
+      icon: "design",
+      note: "A3 Problem Solving, Root Cause Analysis, 5 Whys.",
+      ring: 2,
+      angle: 132,
     },
     {
       name: "Web Development",
       icon: "code",
-      note: "Fast, responsive interfaces with semantic HTML, CSS, JS, and React.",
-      ring: 2,
-      angle: -6, // Right
-    },
-    {
-      name: "UI / UX Design",
-      icon: "design",
-      note: "Clear typographic systems, dark-mode craft, and user-first flows.",
+      note: "Basic web development with HTML, CSS, and JavaScript.",
       ring: 3,
-      angle: 46, // Bottom right
-    },
-    {
-      name: "Problem Solving",
-      icon: "terminal",
-      note: "Breaking ambiguous challenges into clean, shippable steps.",
-      ring: 2,
-      angle: 132, // Bottom left
-    },
-    {
-      name: "Python",
-      icon: "python",
-      note: "Scripting, automation, backend APIs, and data prototyping.",
-      ring: 3,
-      angle: 192, // Left
+      angle: 192,
     },
   ],
 
-  /* === TOOLS LIST (1–4 dot proficiency level) === */
+  /* === TOOLS LIST (1–4 dot proficiency level) ===
+     Adjust levels honestly — be ready to explain them in an interview. */
   tools: [
-    { name: "Python", icon: "python", level: 4 },
-    { name: "React", icon: "react", level: 3 },
-    { name: "Next.js", icon: "nextjs", level: 3 },
-    { name: "Tailwind CSS", icon: "tailwind", level: 4 },
-    { name: "Figma", icon: "figma", level: 3 },
-    { name: "Git & GitHub", icon: "git", level: 3 },
+    { name: "Microsoft Excel", icon: "terminal", level: 4 },
+    { name: "Power Query", icon: "terminal", level: 3 },
+    { name: "SAP ERP / EWM", icon: "code", level: 3 },
+    { name: "VBA", icon: "code", level: 2 },
+    { name: "Python", icon: "python", level: 2 },
+    { name: "Power BI", icon: "brain", level: 1 },
+    { name: "Git & GitHub", icon: "git", level: 2 },
   ],
 
   /* === JOURNEY TIMELINE SECTION (05.) === */
@@ -262,30 +245,37 @@ const PORTFOLIO_DATA = {
     number: "05.",
     titleLines: ["MY", "JOURNEY"],
     description:
-      "Key milestones in learning, building products, and growing at the intersection of AI and web craft.",
+      "From the workshop, to the production floor, to inventory control — learning at every step.",
   },
 
   journey: [
     {
-      period: "2026 — PRESENT",
-      role: "Independent AI Builder & Web Developer",
-      place: "Self-Directed Projects",
+      period: "APR 2026 — PRESENT",
+      role: "Inventory Control Staff",
+      place: "PT Corinthian Industries Indonesia",
       summary:
-        "Designing and shipping full-stack AI tools, interactive dashboards, and polished personal products that bridge research and everyday usefulness.",
+        "Managing Stock Take and Cycle Count, investigating differences between physical stock and SAP ERP/EWM, and analyzing material consumption, BOM, yield, and production variance.",
     },
     {
-      period: "2025",
-      role: "Deep Dive into Applied AI & Full-Stack Craft",
-      place: "Hackathons & Open Source",
+      period: "2025 — PRESENT",
+      role: "Informatics Engineering Student (S1)",
+      place: "Universitas Muhammadiyah Cirebon",
       summary:
-        "Built English AI Tutor and Neural Notes while exploring prompt architecture, semantic retrieval, and calm editorial frontend engineering.",
+        "Studying while working, with interest in data analytics, data management, and systems analysis. Member of the HIMA PDD division (design & publication).",
     },
     {
-      period: "2024",
-      role: "Started Building for the Web",
-      place: "University & Independent Study",
+      period: "FEB 2024 — MAR 2026",
+      role: "Production Operator",
+      place: "PT Corinthian Industries Indonesia",
       summary:
-        "Mastered core fundamentals—HTML, CSS, JavaScript, Python, and Git—turning small curiosity experiments into working web apps.",
+        "Ran woodworking production processes by SOP, recorded material usage and output, and took part in Stock Opname.",
+    },
+    {
+      period: "2020 — 2023",
+      role: "High School (MIPA)",
+      place: "SMA Negeri 1 Rajagaluh",
+      summary:
+        "Finished high school, then started working by helping at my brother's motorcycle workshop before my first formal job.",
     },
   ],
 
@@ -293,20 +283,20 @@ const PORTFOLIO_DATA = {
   contact: {
     number: "06.",
     titleLines: ["LET'S", "CONNECT"],
-    headline: "Have an idea worth building?",
+    headline: "Let's talk inventory, data, and improvement.",
     description:
-      "I'm always open to interesting collaborations, thoughtful conversations about AI and design, or new opportunities to learn and build together.",
-    email: "hello@fariz.dev",
-    location: "Indonesia · Working Worldwide",
-    availability: "Open for collaborations & freelance builds",
+      "I'm open to conversations about inventory control, supply chain analytics, ERP data, and process improvement — and to opportunities to keep learning.",
+    email: "muhfarnaz@gmail.com",
+    location: "Majalengka, West Java · Indonesia",
+    availability: "Open to discussions & career opportunities",
     formSuccessTitle: "Message prepared",
     formSuccessText:
-      "Thanks for reaching out. Your note is ready — I typically respond within 24 hours.",
+      "Thanks for reaching out. Your message is ready to send from your mail app.",
   },
 
   /* === FOOTER === */
   footer: {
-    copyright: "© 2027 Fariz. Built with curiosity.",
+    copyright: "© 2027 Muhammad Fariz Nazarudin. Built with curiosity.",
     backToTop: "BACK TO TOP",
   },
 };

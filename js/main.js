@@ -647,8 +647,18 @@
       : "";
 
     const liveLink = document.getElementById("modalLiveLink");
+    const modalActions = liveLink?.closest(".modal-actions");
+    const projectUrl = (project.link || project.repo || "").trim();
     if (liveLink) {
-      liveLink.href = project.link || project.repo || "#";
+      if (projectUrl) {
+        liveLink.href = projectUrl;
+        liveLink.hidden = false;
+        if (modalActions) modalActions.hidden = false;
+      } else {
+        liveLink.removeAttribute("href");
+        liveLink.hidden = true;
+        if (modalActions) modalActions.hidden = true;
+      }
     }
 
     // Close all-projects modal if switching straight to a case study
